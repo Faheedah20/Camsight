@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# Model weights (auto-downloaded by ultralytics on first run)
+*.pt
+!models/.gitkeep
+
+# OS/editor junk
+.DS_Store
+.vscode/
+.idea/
+
+# Streamlit
+.streamlit/secrets.toml
+# Ignore nested repository
+Camsight/
