@@ -6,6 +6,8 @@ the model, defaults, or RTC settings without touching the UI or detection
 logic.
 """
 
+from pathlib import Path
+
 from streamlit_webrtc import RTCConfiguration
 
 # ---------- Model ----------
@@ -13,7 +15,7 @@ from streamlit_webrtc import RTCConfiguration
 # - "yolo11n.pt" = nano, fastest, good for real-time on CPU
 # - "yolo11s.pt" = small, better accuracy, still reasonably fast
 # - "models/your_custom_model.pt" = a fine-tuned model you've trained yourself
-MODEL_PATH = "yolo11n.pt"
+MODEL_PATH = str(Path(__file__).resolve().parent.parent / "yolo11n.pt")
 
 # ---------- Detection defaults ----------
 DEFAULT_CONFIDENCE = 0.5

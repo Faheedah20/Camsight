@@ -6,8 +6,9 @@ __pycache__/
 venv/
 env/
 
-# Model weights (auto-downloaded by ultralytics on first run)
+# Model weights (keep the bundled YOLO11n model available to deployments)
 *.pt
+!yolo11n.pt
 !models/.gitkeep
 
 # OS/editor junk
