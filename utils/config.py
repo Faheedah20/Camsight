@@ -29,7 +29,13 @@ CONFIDENCE_STEP = 0.05
 # Wi-Fi, some VPNs) report the video not loading, you'll likely need to
 # add a TURN server here as well.
 RTC_CONFIGURATION = RTCConfiguration(
-    {"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]}
+    {
+        "iceServers": [
+            {"urls": ["stun:stun.l.google.com:19302"]},
+            {"urls": ["stun:stun1.l.google.com:19302"]},
+            {"urls": ["stun:stun.cloudflare.com:3478"]},
+        ]
+    }
 )
 
 WEBRTC_KEY = "camsight"
