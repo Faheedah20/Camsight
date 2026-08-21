@@ -55,68 +55,7 @@ you're editing focused files instead of one growing script.
 
 ---
 
-## 🖥️ Run locally
 
-**1. Clone the repo**
-```bash
-git clone https://github.com/<your-username>/camsight.git
-cd camsight
-```
-
-**2. Create a virtual environment** (recommended, keeps dependencies isolated)
-```bash
-python -m venv venv
-source venv/bin/activate       # Windows: venv\Scripts\activate
-```
-
-**3. Install dependencies**
-```bash
-pip install -r requirements.txt
-```
-
-**4. Run the app**
-```bash
-streamlit run app.py
-```
-
-The app opens at `http://localhost:8501`. Click **START** and allow camera
-access when your browser prompts you.
-
-> **Note:** The first run downloads the YOLO11n model weights (~5MB)
-> automatically — this only happens once.
-
----
-
-## ☁️ Deploy on Streamlit Community Cloud
-
-**1. Push this project to GitHub**
-```bash
-git init
-git add .
-git commit -m "Initial commit: CamSight real-time object detector"
-git branch -M main
-git remote add origin https://github.com/<your-username>/camsight.git
-git push -u origin main
-```
-Create the empty repository on GitHub first (via **New repository**) —
-don't initialize it with a README there, to avoid a merge conflict with
-this one.
-
-**2. Deploy**
-- Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub
-- Click **New app**
-- Select the `camsight` repo, branch `main`, and set the main file path to `app.py`
-- Click **Deploy**
-
-Streamlit Cloud automatically installs everything in `requirements.txt`
-and `packages.txt` before starting the app. `app.py` importing from
-`utils/` works automatically since Streamlit runs from the repo root.
-
-**3. First load after deploying**
-The model weights download fresh on the server's first run, so the very
-first visitor may see a short delay while YOLO11n downloads.
-
----
 
 ## ⚙️ How it works
 
