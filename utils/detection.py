@@ -3,8 +3,6 @@
 from typing import Callable
 
 import av
-import cv2
-import numpy as np
 import streamlit as st
 from ultralytics import YOLO
 
