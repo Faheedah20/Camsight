@@ -8,6 +8,7 @@ logic.
 
 from pathlib import Path
 
+import streamlit as st
 from streamlit_webrtc import RTCConfiguration
 
 # ---------- Model ----------
@@ -28,15 +29,25 @@ CONFIDENCE_STEP = 0.05
 # network. If you deploy and users on restrictive networks (corporate
 # Wi-Fi, some VPNs) report the video not loading, you'll likely need to
 # add a TURN server here as well.
-RTC_CONFIGURATION = RTCConfiguration(
-    {
-        "iceServers": [
-            {"urls": ["stun:stun.l.google.com:19302"]},
-            {"urls": ["stun:stun1.l.google.com:19302"]},
-            {"urls": ["stun:stun.cloudflare.com:3478"]},
-        ]
-    }
-)
+ICE_SERVERS = [
+    {"urls": ["stun:stun.l.google.com:19302"]},
+    {"urls": ["stun:stun1.l.google.com:19302"]},
+    {"urls": ["stun:stun.cloudflare.com:3478"]},
+]
+
+turn_url = st.secrets.get("TURN_SERVER_URL")
+turn_username = st.secrets.get("TURN_USERNAME")
+turn_credential = st.secrets.get("TURN_CREDENTIAL")
+if turn_url and turn_username and turn_credential:
+    ICE_SERVERS.append(
+        {
+            "urls": [turn_url],
+            "username": turn_username,
+            "credential": turn_credential,
+        }
+    )
+
+RTC_CONFIGURATION = RTCConfiguration({"iceServers": ICE_SERVERS})
 
 WEBRTC_KEY = "camsight"
 
