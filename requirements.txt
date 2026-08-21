@@ -1,4 +1,4 @@
-streamlit==1.51.0
+streamlit==1.52.2
 streamlit-webrtc==0.77.0
 ultralytics==8.3.28
 opencv-python-headless==4.10.0.84
