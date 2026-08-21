@@ -27,6 +27,9 @@ def make_video_frame_callback(
             source=image,
             conf=confidence,
             classes=selected_ids,
+            imgsz=320,
+            max_det=30,
+            device="cpu",
             verbose=False,
         )
         annotated = results[0].plot()
