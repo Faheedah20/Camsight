@@ -1,4 +1,8 @@
+from pathlib import Path
+import tempfile
+
 import streamlit as st
+from aiortc.contrib.media import MediaRecorder
 from streamlit_webrtc import webrtc_streamer, WebRtcMode
 
 from utils.config import (
@@ -53,18 +57,35 @@ st.sidebar.caption("Model: YOLO11n (nano) — pretrained on COCO dataset, 80 cla
 
 # ---------- WebRTC video stream ----------
 video_frame_callback = make_video_frame_callback(model, confidence, selected_ids)
+recording_path = Path(tempfile.gettempdir()) / "camsight-recording.mp4"
 
-webrtc_streamer(
+
+def create_recorder() -> MediaRecorder:
+    return MediaRecorder(str(recording_path))
+
+streamer_context = webrtc_streamer(
     key=WEBRTC_KEY,
     mode=WebRtcMode.SENDRECV,
     rtc_configuration=RTC_CONFIGURATION,
     video_frame_callback=video_frame_callback,
-    media_stream_constraints={"video": True, "audio": False},
+    out_recorder_factory=create_recorder,
+    media_stream_constraints={
+        "video": {"facingMode": {"ideal": "user"}},
+        "audio": False,
+    },
+    video_html_attrs={"controls": True, "playsinline": True},
     async_processing=True,
 )
 
+if recording_path.exists() and not streamer_context.state.playing:
+    st.download_button(
+        "Download recording",
+        data=recording_path.read_bytes(),
+        file_name="camsight-recording.mp4",
+        mime="video/mp4",
+    )
+
 st.markdown("---")
 st.caption(
-    "Click 'START' above and allow camera access in your browser. "
-    "Detection runs live on each video frame."
+    "Click START to use the front camera. Stop the stream when finished, then download the processed recording."
 )
