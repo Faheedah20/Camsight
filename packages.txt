@@ -1,3 +1,5 @@
 cmake
 build-essential
 pkg-config
+libgl1
+libglib2.0-0t64
